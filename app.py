@@ -42,6 +42,37 @@ LOGO = ASSET_DIR / "agroclimate-logo.jpg"
 
 def _open_location_settings() -> None:
     st.session_state["location_settings_open"] = True
+    st.session_state["close_sidebar_on_mobile"] = False
+
+
+def _close_sidebar_on_mobile() -> None:
+    """Tutup sidebar otomatis di layar HP agar hasil pencarian terlihat."""
+    script = """
+    <script>
+    (function () {
+        if (window.innerWidth > 768) { return; }
+        var tries = 0;
+        var timer = setInterval(function () {
+            var holder = document.querySelector(
+                '[data-testid="stSidebarCollapseButton"]'
+            );
+            var button = holder && (holder.querySelector("button") || holder);
+            tries += 1;
+            if (button) {
+                button.click();
+                clearInterval(timer);
+            } else if (tries > 20) {
+                clearInterval(timer);
+            }
+        }, 100);
+    })();
+    </script>
+    """
+    try:
+        st.html(script, unsafe_allow_javascript=True)
+    except TypeError:
+        # Versi Streamlit lama tanpa dukungan JavaScript di st.html.
+        pass
 
 
 def _load_sidebar_dataset(saved_records: list[DatasetRecord]) -> None:
@@ -736,6 +767,8 @@ with st.sidebar:
                     regency_name,
                     district_name,
                 )
+                st.session_state["location_settings_open"] = False
+                st.session_state["close_sidebar_on_mobile"] = True
             else:
                 st.session_state.pop("submitted_location", None)
                 st.warning(
@@ -844,6 +877,9 @@ with st.sidebar:
         format_func=lambda p: f"{NAV_ICONS[p]} {p}",
     )
 
+
+if st.session_state.pop("close_sidebar_on_mobile", False):
+    _close_sidebar_on_mobile()
 
 # =========================================================
 # LOCATION AND DATA LOADING
