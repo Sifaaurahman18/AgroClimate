@@ -584,6 +584,17 @@ hr {
     }
 }
 
+/* Di HP, kolom bertumpuk: gambar hero tampil lebih dulu di atas judul */
+@media (max-width: 640px) {
+    .st-key-welcome_hero [data-testid="stColumn"]:nth-child(2) {
+        order: -1;
+    }
+
+    .st-key-welcome_hero img {
+        border-radius: 16px;
+    }
+}
+
 @media (max-width: 480px) {
     .block-container { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
     h1 { font-size: 1.6rem !important; }

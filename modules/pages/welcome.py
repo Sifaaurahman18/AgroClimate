@@ -11,7 +11,8 @@ FIELD_IMAGE = BASE_DIR / "assets" / "agriculture-overview.jpg"
 
 
 def render(on_start: Callable[[], None]) -> None:
-    intro, image = st.columns([1.15, 0.85], vertical_alignment="center")
+    with st.container(key="welcome_hero"):
+        intro, image = st.columns([1.15, 0.85], vertical_alignment="center")
 
     with intro:
         st.caption(":material/eco:  CLIMATE DATA & AGRICULTURE")
