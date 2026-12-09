@@ -613,6 +613,20 @@ hr {
     [data-testid="stDataFrame"] {
         max-width: 100%;
     }
+
+    /* Grafik tidak bisa di-zoom/geser di HP; sentuhan dipakai untuk scroll halaman */
+    [data-testid="stPlotlyChart"] {
+        touch-action: pan-y;
+    }
+
+    [data-testid="stPlotlyChart"] .draglayer,
+    [data-testid="stPlotlyChart"] .modebar-container {
+        pointer-events: none !important;
+    }
+
+    [data-testid="stPlotlyChart"] .modebar-container {
+        display: none !important;
+    }
 }
 
 /* Di HP, kolom bertumpuk: gambar hero tampil lebih dulu di atas judul */
