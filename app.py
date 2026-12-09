@@ -640,6 +640,25 @@ hr {
     }
 }
 
+/* Layar sentuh (HP/tablet): sembunyikan toolbar zoom grafik dan matikan geser/zoom */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+    .js-plotly-plot .modebar-container,
+    .js-plotly-plot .modebar,
+    .js-plotly-plot .modebar-group,
+    .js-plotly-plot .modebar-btn {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    .js-plotly-plot .draglayer {
+        pointer-events: none !important;
+    }
+
+    [data-testid="stPlotlyChart"] {
+        touch-action: pan-y !important;
+    }
+}
+
 @media (max-width: 480px) {
     .block-container { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
     h1 { font-size: 1.6rem !important; }
