@@ -547,6 +547,156 @@ hr {
     }
 }
 
+/* ---------- Gaya kartu lembut: banner hero, ubin ikon, langkah ---------- */
+.st-key-welcome_hero,
+.st-key-overview_hero {
+    background: linear-gradient(120deg, #DDF0E3 0%, #EAF6EE 48%, #F7F4E4 100%);
+    border: 1px solid #D3E6D8;
+    border-radius: 28px;
+    padding: 26px 32px;
+    margin: 4px 0 26px;
+    box-shadow: 0 14px 34px rgba(36, 107, 75, 0.10);
+}
+
+.st-key-welcome_hero img,
+.st-key-overview_hero img {
+    border-radius: 22px;
+    box-shadow: 0 10px 26px rgba(29, 42, 34, 0.16);
+}
+
+.st-key-welcome_hero h1 {
+    font-size: clamp(28px, 3.6vw, 42px) !important;
+    letter-spacing: -1px;
+}
+
+.banner-title {
+    font-size: clamp(24px, 3vw, 36px) !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.8px;
+    margin: 8px 0 10px !important;
+}
+
+.banner-text {
+    color: #435347 !important;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.tile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin: 6px 0 26px;
+}
+
+.tile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 20px;
+    border: 1px solid rgba(29, 42, 34, 0.06);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.tile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(29, 42, 34, 0.09);
+}
+
+.tile-icon {
+    width: 48px;
+    height: 48px;
+    flex: none;
+    border-radius: 50%;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(29, 42, 34, 0.08);
+}
+
+.tile-body { min-width: 0; }
+
+.tile-label {
+    color: #45564A;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.tile-value {
+    color: var(--ink);
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.tile-title {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.tile-note {
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.tone-green { background: #E3F2E7; }
+.tone-green .tile-icon { color: #246B4B; }
+.tone-mint  { background: #DEF3EE; }
+.tone-mint .tile-icon  { color: #1F8A78; }
+.tone-lime  { background: #EDF4D8; }
+.tone-lime .tile-icon  { color: #6F8F1F; }
+.tone-sand  { background: #F8EEDB; }
+.tone-sand .tile-icon  { color: #B27E50; }
+.tone-sky   { background: #E1EFF6; }
+.tone-sky .tile-icon   { color: #3B84A8; }
+
+.steps-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 18px 20px;
+    margin: 6px 0 26px;
+    box-shadow: 0 10px 28px rgba(29, 42, 34, 0.05);
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.step-no {
+    width: 38px;
+    height: 38px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--green);
+    color: #FFFFFF;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 14px rgba(36, 107, 75, 0.28);
+}
+
+[data-testid="stPlotlyChart"] {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 10px;
+    box-shadow: 0 10px 28px rgba(29, 42, 34, 0.05);
+}
+
 /* ---------- Tampilan HP & tablet kecil (desktop tidak berubah) ---------- */
 @media (max-width: 768px) {
     .block-container {
@@ -563,6 +713,17 @@ hr {
     .area-box {
         text-align: left !important;
         padding-top: 0 !important;
+    }
+
+    .st-key-welcome_hero,
+    .st-key-overview_hero {
+        padding: 18px 16px;
+        border-radius: 22px;
+    }
+
+    .tile-grid,
+    .steps-card {
+        grid-template-columns: 1fr;
     }
 
     .hero {

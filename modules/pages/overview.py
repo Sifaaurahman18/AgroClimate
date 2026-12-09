@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import html
+from pathlib import Path
+
 import pandas as pd
 import streamlit as st
 
@@ -10,8 +12,9 @@ from services.climate import (
     make_monthly_rain_chart,
     make_time_chart,
 )
-from utils.ui import metric_card
+from utils.ui import tile_grid
 
+FIELD_IMAGE = Path(__file__).resolve().parents[2] / "assets" / "agriculture-overview.jpg"
 
 
 def render(context: PageContext) -> None:
@@ -26,52 +29,46 @@ def render(context: PageContext) -> None:
     longitude = context.longitude
     coordinate_level = context.coordinate_level
 
-    st.markdown("""
-    <div class="hero">
-        <div class="eyebrow">ENVIRONMENTAL INTELLIGENCE PLATFORM</div>
-        <h1>Understanding Climate.<br>Growing Better Agriculture.</h1>
-        <p>
-        AgroClimate adalah platform analisis iklim yang membantu
-        mahasiswa, peneliti, petani, dan akademisi memahami kondisi
-        lingkungan melalui data cuaca, analisis statistik, serta
-        informasi pendukung perencanaan pertanian.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
+    with st.container(key="overview_hero"):
+        hero_text, hero_image = st.columns([1.3, 0.7], vertical_alignment="center")
 
-    st.markdown("### Apa yang bisa dilakukan AgroClimate?")
+        with hero_text:
+            st.markdown(
+                f"""<div class="eyebrow">RINGKASAN IKLIM</div>
+<h1 class="banner-title">Halo! Ini kondisi iklim {location_label_html}.</h1>
+<p class="banner-text">Data {first_date} sampai {last_date} &middot; {len(df):,} hari pengamatan &middot; sumber {html.escape(data_source)}.</p>""",
+                unsafe_allow_html=True,
+            )
 
-    feature_cols = st.columns(4)
+        with hero_image:
+            st.image(
+                str(FIELD_IMAGE),
+                alt="Ragam tanaman pertanian yang tumbuh subur",
+            )
 
-    feature_data = [
-        (
-            "cloud",
-            "Climate Monitoring",
-            "Memantau perubahan suhu, curah hujan, kelembapan, dan angin."
-        ),
-        (
-            "analytics",
-            "Climate Analysis",
-            "Menganalisis tren, pola bulanan, statistik, dan korelasi."
-        ),
-        (
-            "grass",
-            "Agriculture Insight",
-            "Membandingkan karakteristik iklim dengan rentang acuan komoditas."
-        ),
-        (
-            "database",
-            "Data Management",
-            "Memvalidasi, membersihkan, dan mengunduh dataset iklim."
-        )
-    ]
-
-    for col, item in zip(feature_cols, feature_data):
-        with col:
-            with st.container(border=True):
-                st.markdown(f":material/{item[0]}:")
-                st.markdown(f"**{item[1]}**")
-                st.caption(item[2])
+    st.markdown("### Jelajahi fitur AgroClimate")
+    tile_grid([
+        {
+            "icon": "cloud", "tone": "green",
+            "title": "Climate Monitoring",
+            "note": "Pantau suhu, hujan, kelembapan, dan angin.",
+        },
+        {
+            "icon": "chart", "tone": "mint",
+            "title": "Climate Analysis",
+            "note": "Tren, pola bulanan, statistik, dan korelasi.",
+        },
+        {
+            "icon": "leaf", "tone": "lime",
+            "title": "Agriculture Insight",
+            "note": "Bandingkan iklim dengan rentang acuan komoditas.",
+        },
+        {
+            "icon": "database", "tone": "sand",
+            "title": "Data Management",
+            "note": "Validasi, bersihkan, dan unduh dataset.",
+        },
+    ])
 
     st.write("")
 
@@ -112,18 +109,16 @@ def render(context: PageContext) -> None:
         wind_text = "N/A"
         wind_note = "Data angin tidak tersedia"
 
-    metrics = [
-        ("TOTAL CURAH HUJAN", rain_text, rain_note),
-        ("SUHU RATA-RATA", temp_text, temp_note),
-        ("KELEMBAPAN RATA-RATA", humidity_text, humidity_note),
-        ("KECEPATAN ANGIN", wind_text, wind_note)
-    ]
-
-    metric_columns = st.columns(4)
-
-    for col, item in zip(metric_columns, metrics):
-        with col:
-            metric_card(*item)
+    tile_grid([
+        {"icon": "drop", "tone": "sky", "label": "TOTAL CURAH HUJAN",
+         "value": rain_text, "note": rain_note},
+        {"icon": "sun", "tone": "sand", "label": "SUHU RATA-RATA",
+         "value": temp_text, "note": temp_note},
+        {"icon": "cloud", "tone": "mint", "label": "KELEMBAPAN RATA-RATA",
+         "value": humidity_text, "note": humidity_note},
+        {"icon": "wind", "tone": "lime", "label": "KECEPATAN ANGIN",
+         "value": wind_text, "note": wind_note},
+    ])
 
     st.caption(
         f"Statistik menggunakan data tahun {analysis_year}. "
