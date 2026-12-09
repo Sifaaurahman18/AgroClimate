@@ -147,6 +147,21 @@ p, li, label {
     padding: 9px 10px;
 }
 
+/* Pertahankan warna hijau di semua kondisi (hover, klik, fokus, terbuka) */
+[data-testid="stSidebar"] details > summary,
+[data-testid="stSidebar"] details > summary:focus,
+[data-testid="stSidebar"] details > summary:focus-visible,
+[data-testid="stSidebar"] details > summary:active,
+[data-testid="stSidebar"] details[open] > summary {
+    background: #246B4B !important;
+    background-color: #246B4B !important;
+}
+
+[data-testid="stSidebar"] details > summary:hover {
+    background: #18543A !important;
+    background-color: #18543A !important;
+}
+
 [data-testid="stSidebar"] details > summary,
 [data-testid="stSidebar"] details > summary *,
 [data-testid="stSidebar"] details > summary p,
@@ -501,6 +516,80 @@ hr {
     }
 }
 
+/* ---------- Tampilan HP & tablet kecil (desktop tidak berubah) ---------- */
+@media (max-width: 768px) {
+    .block-container {
+        padding: 3.4rem 1rem 2rem !important;
+    }
+
+    h1 { font-size: 1.85rem !important; line-height: 1.2 !important; }
+    h2 { font-size: 1.45rem !important; line-height: 1.25 !important; }
+    h3 { font-size: 1.2rem !important; line-height: 1.3 !important; }
+    h4 { font-size: 1.05rem !important; }
+
+    .brand { font-size: 22px; }
+
+    .area-box {
+        text-align: left !important;
+        padding-top: 0 !important;
+    }
+
+    .hero {
+        padding: 22px 18px;
+        border-radius: 18px;
+        margin: 4px 0 18px;
+    }
+
+    .hero h1 {
+        font-size: 26px !important;
+        letter-spacing: -0.8px;
+    }
+
+    .hero p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .page-description { font-size: 13px; margin-bottom: 16px; }
+
+    .metric-card,
+    .info-card,
+    .insight {
+        padding: 16px;
+        min-height: 0;
+    }
+
+    [data-testid="stMetricValue"] { font-size: 1.5rem !important; }
+
+    [data-testid="stHorizontalBlock"] { gap: 0.75rem !important; }
+
+    .stButton button,
+    .stDownloadButton button {
+        width: 100%;
+    }
+
+    [data-testid="stSidebar"] img {
+        max-width: 210px;
+        display: block;
+        margin: 0 auto;
+    }
+
+    [data-testid="stSidebar"] div[data-testid="stRadio"] div[role="radiogroup"] label {
+        min-height: 46px;
+    }
+
+    [data-testid="stPlotlyChart"],
+    [data-testid="stDataFrame"] {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .block-container { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+    h1 { font-size: 1.6rem !important; }
+    .hero h1 { font-size: 23px !important; }
+}
+
 @media(prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         scroll-behavior: auto !important;
@@ -830,7 +919,7 @@ with left:
 with right:
     st.markdown(
         f"""
-        <div style="text-align:right;padding-top:10px">
+        <div class="area-box" style="text-align:right;padding-top:10px">
             <div class="eyebrow">CURRENT MONITORING AREA</div>
             <b style="color:#1D2A22">{location_label_html}</b>
         </div>
